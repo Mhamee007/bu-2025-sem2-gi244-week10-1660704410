@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
-    public GameObject obstaclePrefab;
+    public GameObject[] obstaclePrefab;
     public Vector3 spawnPos = new(25, 0, 0);
 
     public float startDelay = 2;
@@ -14,7 +14,7 @@ public class SpawnManager : MonoBehaviour
     void Start()
     {
         // Instantiate(obstaclePrefab, new Vector3(25, 0, 0), obstaclePrefab.transform.rotation);
-
+       
         InvokeRepeating(nameof(SpawnObstacle), startDelay, repeatRate);
 
         GameObject.Find("Player").GetComponent<PlayerController>();
@@ -22,6 +22,8 @@ public class SpawnManager : MonoBehaviour
 
     void SpawnObstacle()
     {
-        Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);
+        int randomIndex = Random.Range(0, obstaclePrefab.Length);
+        GameObject spawnOblects = obstaclePrefab[randomIndex];
+        Instantiate(spawnOblects, spawnPos, Quaternion.identity);
     }
 }
