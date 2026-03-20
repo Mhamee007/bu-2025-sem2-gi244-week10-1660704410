@@ -8,7 +8,7 @@ public class SpawnManager : MonoBehaviour
     public float startDelay = 2;
     public float repeatRate = 2;
 
-    private PlayerController playerController;
+    private PlayerControllerExam02 playerController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -17,7 +17,7 @@ public class SpawnManager : MonoBehaviour
        
         InvokeRepeating(nameof(SpawnObstacle), startDelay, repeatRate);
 
-        GameObject.Find("Player").GetComponent<PlayerController>();
+        GameObject.Find("Player").GetComponent<PlayerControllerExam02>();
     }
 
     void SpawnObstacle()

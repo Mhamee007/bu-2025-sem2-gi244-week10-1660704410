@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerControllerExam02 : MonoBehaviour
 {
     public float jumpForce;
     public float gravityModifier;
@@ -13,10 +13,11 @@ public class PlayerController : MonoBehaviour
 
     private Rigidbody rb;
     private InputAction jumpAction;
-    private bool isOnGround = true;
+
 
     private Animator playerAnim;
     private AudioSource playerAudio;
+    public int jumpStore;
 
     public bool gameOver = false;
 
@@ -35,18 +36,27 @@ public class PlayerController : MonoBehaviour
         jumpAction = InputSystem.actions.FindAction("Jump");
 
         gameOver = false;
+
+        jumpStore = 2;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (jumpAction.triggered && isOnGround && !gameOver)
+        if (jumpAction.triggered && !gameOver)
         {
-            rb.AddForce(jumpForce * Vector3.up, ForceMode.Impulse);
-            isOnGround = false;
-            playerAnim.SetTrigger("Jump_trig");
-            dirtParticle.Stop();
-            playerAudio.PlayOneShot(jumpSfx);
+            if (jumpStore > 0)
+            {
+                rb.AddForce(jumpForce * Vector3.up, ForceMode.Impulse);
+                playerAnim.SetTrigger("Jump_trig");
+                dirtParticle.Stop();
+                playerAudio.PlayOneShot(jumpSfx);
+
+                jumpStore--;
+            }
+            else
+                Debug.Log("can't double jump");
+            
         }
     }
 
@@ -54,8 +64,9 @@ public class PlayerController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Ground"))
         {
-            isOnGround = true;
+            
             dirtParticle.Play();
+            jumpStore = 2;
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
         {
