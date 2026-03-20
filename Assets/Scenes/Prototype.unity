@@ -150,8 +150,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   obstaclePrefab:
   - {fileID: 5842114324701935107, guid: a0f4f1964968e794793346c5e8a07472, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2228233171334722605, guid: 50a885285f5b94e45b033a14ebfe9a5c, type: 3}
+  - {fileID: 3596300415540175920, guid: 0d3e375c3206db94bb727b49fd9cb986, type: 3}
+  - {fileID: 5744718837095574058, guid: 32fe032ddd4164f44a9988f2e64a6e4b, type: 3}
   spawnPos: {x: 25, y: 0, z: 0}
   startDelay: 2
   repeatRate: 2
@@ -279,6 +280,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 100046, guid: f8abbdd178867d2419ba9feb6ff2cba0, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 400046, guid: f8abbdd178867d2419ba9feb6ff2cba0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3
@@ -365,6 +370,9 @@ MonoBehaviour:
   dirtParticle: {fileID: 1120688231}
   jumpSfx: {fileID: 8300000, guid: 08ab7053d586c458db3774d33c141a4b, type: 3}
   crashSfx: {fileID: 8300000, guid: 4bcde6de2166e41e284ec46d8a01fb90, type: 3}
+  jumpStore: 0
+  playerHp: 3
+  playerCurrentHP: 0
   gameOver: 0
 --- !u!65 &383521443
 BoxCollider:
@@ -896,6 +904,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
+  currentSpeed: 0
 --- !u!65 &835818924
 BoxCollider:
   m_ObjectHideFlags: 0

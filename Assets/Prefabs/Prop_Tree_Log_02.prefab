@@ -106,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveLeft
   speed: 10
+  speedUp: 0
 --- !u!65 &725757245726656329
 BoxCollider:
   m_ObjectHideFlags: 0

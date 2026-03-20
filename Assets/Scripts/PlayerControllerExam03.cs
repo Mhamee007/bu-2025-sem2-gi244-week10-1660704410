@@ -1,7 +1,8 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerControllerExam02 : MonoBehaviour
+public class PlayerControllerExam04 : MonoBehaviour
 {
     public float jumpForce;
     public float gravityModifier;
@@ -19,7 +20,11 @@ public class PlayerControllerExam02 : MonoBehaviour
     private AudioSource playerAudio;
     public int jumpStore;
 
+    public int playerHp = 3;
+    public int playerCurrentHP = 0;
+
     public bool gameOver = false;
+
 
     void Awake()
     {
@@ -31,6 +36,8 @@ public class PlayerControllerExam02 : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerCurrentHP = playerHp;
+
         Physics.gravity *= gravityModifier;
 
         jumpAction = InputSystem.actions.FindAction("Jump");
@@ -58,6 +65,9 @@ public class PlayerControllerExam02 : MonoBehaviour
                 Debug.Log("can't double jump");
             
         }
+
+        
+
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -70,14 +80,32 @@ public class PlayerControllerExam02 : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
         {
-            Debug.Log("Game Over!");
-            gameOver = true;
-            playerAnim.SetBool("Death_b", true);
-            playerAnim.SetInteger("DeathType_int", 1);
-            explosionParticle.Play();
-            dirtParticle.Stop();
-            playerAudio.PlayOneShot(crashSfx);
+            if (playerCurrentHP > 0)
+            {
+                explosionParticle.Play();
+                playerAudio.PlayOneShot(crashSfx);
+                playerCurrentHP--;
+                Destroy(collision.gameObject);
+                Debug.Log("Hit!");
+            }
+
+            else if (!gameOver && playerCurrentHP !<= 0)
+            {
+                gameOver = true;
+                playerAnim.SetBool("Death_b", true);
+                playerAnim.SetInteger("DeathType_int", 1);
+                explosionParticle.Play();
+                dirtParticle.Stop();
+                playerAudio.PlayOneShot(crashSfx);
+                Debug.Log("Game Over!");
+            }
+            
+            
         }
     }
+
+    
+
+    
 
 }
